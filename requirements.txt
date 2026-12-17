@@ -1,3 +1,13 @@
+PyQt6
+PyQt6-WebEngine
+psutil
+numpy
+trimesh
+pygltflib
+scipy
+Pillow
+sounddevice
+google-genai
 fastapi
 uvicorn[standard]
 httpx
