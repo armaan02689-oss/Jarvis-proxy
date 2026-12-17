@@ -33,7 +33,6 @@ async def root():
     return {"service": "jarvis-proxy", "status": "running"}
 
 
-# ── WebSocket proxy (for Gemini Live / BidiGenerateContent) ──────────────
 @app.websocket("/ws/{path:path}")
 async def ws_proxy(client_ws: WebSocket, path: str):
     await client_ws.accept()
@@ -92,7 +91,6 @@ async def ws_proxy(client_ws: WebSocket, path: str):
             pass
 
 
-# ── HTTP proxy (for REST generateContent calls) ──────────────────────────
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
 async def http_proxy(request: Request, path: str):
     if path in ("health", ""):
